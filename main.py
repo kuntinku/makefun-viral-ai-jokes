@@ -22,6 +22,10 @@ MAX_CHARS = 280
 
 def main() -> None:
     line = ENTRY.strip()
+    # The gate also requires a single line of non-whitespace text, so
+    # reject embedded newlines and whitespace-only lines outright.
+    if "\n" in line or "\r" in line or not line:
+        raise ValueError("entry must be one non-empty line")
     if not 1 <= len(line) + 1 <= MAX_CHARS:
         raise ValueError(
             f"entry is {len(line) + 1} chars with newline, gate allows 1-{MAX_CHARS}"
